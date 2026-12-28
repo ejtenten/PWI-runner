@@ -1,26 +1,20 @@
-﻿# PWI-runner
-
-Gra platformowa tworzona na zajęcia z PWI na UWr.
-
+﻿# meow
 ## Uruchomienie
 
-Zainstaluj zależności przez `python -m pip install -r requirements.txt` i uruchom `python main.py`. Na początku [main.py](main.py) ustaw `DEBUG = True` dla pokoju testowego lub `DEBUG = False` dla menu (wymaga klasy `Menu` w `Menu.py`).
-
-Pokój możesz też uruchomić bezpośrednio w IDE lub przez `python Development/testRoom.py`, niezależnie od `DEBUG`.
-
-Ruch — A/D lub strzałki. Skok — W, ↑ lub Spacja. F4/F11 przełącza pełny ekran, Esc zamyka pokój.
+Pobierz zależności przez `python -m pip install -r requirements.txt` i uruchom `python main.py`
+Na początku [main.py](main.py) ustaw `DEBUG = True` dla pokoju testowego lub `DEBUG = False` dla menu (jeśli już jest)
 
 ## Budowanie EXE na Windows
 
-Polecenie `python build.py` tworzy `dist/PWI-Runner.exe` z bieżącym ustawieniem `DEBUG`. Przy `False` pomija folder `Development`.
+Polecenie `python build.py` tworzy `dist/PWI-Runner.exe` z bieżącym ustawieniem `DEBUG`
 
 ## Przykłady
 
-W folderze [Development](Development) znajdziesz przykłady, z których możesz się nauczyć, jak tworzyć poziomy i przeciwników.
+W folderze [Development](Development) macie:
 
-- [TestRoom](Development/testRoom.py) pokazuje, jak rozmieścić platformy, gracza i przeciwników.
-- [Blob](Development/blob.py) pokazuje, jak zaprogramować ruch przeciwnika i jego [animacje](Development/Sprites/Blob).
+- [TestRoom](Development/testRoom.py) przykładowy poziom, rozmieszczenie ścian, napisów itp.
+- [Blob](Development/blob.py) ruszający się npc ginący po skoku na niego
 
 ## Zapis gry
 
-Postęp przechowuje [data.json](Funkcje/data.json), a zapis obsługuje [pamiec.py](Funkcje/pamiec.py). Pokój testowy nie zmienia postępu.
+Dane zapisują się w [data.json](Funkcje/data.json), zapis obsługuje [pamiec.py](Funkcje/pamiec.py)
