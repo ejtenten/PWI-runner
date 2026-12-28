@@ -28,6 +28,9 @@ class TestRoom(Poziom):
         ]
         self.wrogowie = [Blob(prawa_sciana - 20 - Blob.WIDTH // 2, gora_podlogi)]
         self.font = pygame.font.Font(None, 30)
+        self.sterowanie = self.font.render("WSAD, strzałki, spacja", True, "#f2f4f8")
+        self.cel = self.font.render("Skocz na przeciwnika!", True, "#b8c5dc")
+        self.podpis = pygame.font.Font(None, 24).render("-ejten c:", True, "#f2f4f8")
         pamiec.dane.setdefault("waluta_testroom", 0)
 
     def pokonaj_wroga(self, wrog) -> None:
@@ -37,5 +40,9 @@ class TestRoom(Poziom):
 
     def draw(self, ekran: pygame.Surface) -> None:
         super().draw(ekran)
-        tekst = f"Waluta: {pamiec.dane['waluta_testroom']}"
-        ekran.blit(self.font.render(tekst, True, "#f2f4f8"), (32, 24))
+        szerokosc, wysokosc = ekran.get_size()
+        waluta = self.font.render(f"Waluta: {pamiec.dane['waluta_testroom']}", True, "#f2f4f8")
+        ekran.blit(self.sterowanie, (36, 20))
+        ekran.blit(self.cel, (36, 46))
+        ekran.blit(waluta, waluta.get_rect(topright=(szerokosc - 36, 20)))
+        ekran.blit(self.podpis, self.podpis.get_rect(bottomleft=(12, wysokosc - 10)))
