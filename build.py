@@ -34,7 +34,7 @@ def build() -> None:
         "--workpath", "build",
         "--distpath", "dist",
         "--add-data", f"{ROOT / 'Assets'}:Assets",
-        "--add-data", f"{ROOT / 'Funkcje' / 'data.json'}:Funkcje",
+        "--add-data", f"{ROOT / 'data.json'}:.",
     ]
     if debug:
         sprites = ROOT / "Development" / "Sprites"

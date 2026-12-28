@@ -9,7 +9,7 @@ from Funkcje.controls import ROZMIAR_OKNA, SterowanieOkna
 if DEBUG:
     from Development.testRoom import TestRoom as ScenaStartowa
 else:
-    from Menu import Menu as ScenaStartowa
+    from Poziomy.Menu import Menu as ScenaStartowa
 
 
 MAX_DT = 0.05  # Ogranicza krok fizyki po przycięciu gry.

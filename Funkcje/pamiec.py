@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-PLIK_DANYCH = Path(__file__).resolve().with_name("data.json")
+PLIK_DANYCH = Path(__file__).resolve().parents[1] / "data.json"
 dane = json.loads(PLIK_DANYCH.read_text(encoding="utf-8"))
 
 

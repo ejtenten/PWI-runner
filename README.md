@@ -17,4 +17,4 @@ W folderze [Development](Development) macie:
 
 ## Zapis gry
 
-Dane zapisują się w [data.json](Funkcje/data.json), zapis obsługuje [pamiec.py](Funkcje/pamiec.py)
+Dane zapisują się w [data.json](data.json), zapis obsługuje [pamiec.py](Funkcje/pamiec.py)

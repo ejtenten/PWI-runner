@@ -18,7 +18,7 @@ class Poziom:
         if zdarzenie.type != pygame.KEYDOWN:
             return
         if zdarzenie.key == pygame.K_ESCAPE:
-            from Menu import Pauza
+            from Poziomy.Menu import Pauza
 
             self._skok_wcisniety = False
             self.nastepna_scena = Pauza(self)
