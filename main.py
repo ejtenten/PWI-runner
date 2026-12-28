@@ -1,4 +1,4 @@
-DEBUG = True  # True uruchamia TestRoom, False uruchamia menu gry.
+DEBUG = False  # True uruchamia TestRoom, False uruchamia menu gry.
 
 import os
 
