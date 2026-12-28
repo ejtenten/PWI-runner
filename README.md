@@ -12,7 +12,7 @@ Ruch — A/D lub strzałki. Skok — W, ↑ lub Spacja. F4/F11 przełącza pełn
 
 ## Budowanie EXE na Windows
 
-Zainstaluj PyInstaller przez `python -m pip install pyinstaller`, potem uruchom `python build.py`. Plik `dist/PWI-Runner.exe` zachowuje tryb `DEBUG` z chwili budowania. Przy `False` pomija folder `Development`.
+Polecenie `python build.py` tworzy `dist/PWI-Runner.exe` z bieżącym ustawieniem `DEBUG`. Przy `False` pomija folder `Development`.
 
 ## Przykłady
 

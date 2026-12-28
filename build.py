@@ -14,7 +14,7 @@ def check_project() -> bool:
     if sys.platform != "win32":
         raise SystemExit("Plik EXE trzeba zbudować na Windows.")
     if not find_spec("PyInstaller") or not find_spec("pygame"):
-        raise SystemExit("Zainstaluj zależności: python -m pip install -r requirements.txt pyinstaller")
+        raise SystemExit("Zainstaluj zależności: python -m pip install -r requirements.txt")
 
     # PyInstaller może spakować grę nawet wtedy, gdy import main.py nie działa.
     try:
