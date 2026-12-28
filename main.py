@@ -1,15 +1,21 @@
+DEBUG = True  # True uruchamia TestRoom, False uruchamia menu gry.
+
 import os
 
 import pygame
 
 from Funkcje.controls import ROZMIAR_OKNA, SterowanieOkna
-from Menu import Menu
+
+if DEBUG:
+    from Development.testRoom import TestRoom as ScenaStartowa
+else:
+    from Menu import Menu as ScenaStartowa
 
 
 MAX_DT = 0.05  # Ogranicza krok fizyki po przycięciu gry.
 
 
-def main(scena_startowa=Menu) -> None:
+def main(scena_startowa=ScenaStartowa) -> None:
     # SDL używa fizycznych pikseli monitora przy skalowaniu DPI w Windowsie.
     os.environ.setdefault("SDL_WINDOWS_DPI_AWARENESS", "permonitorv2")
     pygame.init()

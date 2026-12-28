@@ -37,6 +37,12 @@ class TestRoom(Poziom):
         self.ruch = font.render("Ruch: A/D lub strzałki    Skok: W, góra lub Spacja", True, "#b8c5dc")
         self.skroty = font.render("F4 / F11: pełny ekran    Esc: wyjście", True, "#b8c5dc")
 
+    def obsluz_zdarzenie(self, zdarzenie: pygame.event.Event) -> None:
+        if zdarzenie.type == pygame.KEYDOWN and zdarzenie.key == pygame.K_ESCAPE:
+            pygame.event.post(pygame.event.Event(pygame.QUIT))
+            return
+        super().obsluz_zdarzenie(zdarzenie)
+
     def draw(self, ekran: pygame.Surface) -> None:
         super().draw(ekran)
         ekran.blit(self.tytul, (32, 24))
@@ -57,8 +63,6 @@ def uruchom_test() -> None:
             dt = min(zegar.tick(okno.odswiezanie) / 1000, 0.05)
             for zdarzenie in pygame.event.get():
                 if not okno.obsluz_zdarzenie(zdarzenie):
-                    return
-                if zdarzenie.type == pygame.KEYDOWN and zdarzenie.key == pygame.K_ESCAPE:
                     return
                 pokoj.obsluz_zdarzenie(zdarzenie)
             pokoj.update(dt)
