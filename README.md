@@ -1,9 +1,8 @@
-﻿# meow
+# meow
+
 ## Uruchomienie
 
 Pobierz zależności przez `python -m pip install -r requirements.txt` i uruchom `python main.py`
-Na początku [main.py](main.py) ustaw `DEBUG = True` dla pokoju testowego lub `DEBUG = False` dla menu (jeśli już jest)
-
 ## Budowanie EXE na Windows
 
 Polecenie `python build.py` tworzy `dist/PWI-Runner.exe` z bieżącym ustawieniem `DEBUG`
