@@ -1,5 +1,7 @@
 import pygame
 
+from Funkcje import text
+
 
 ROZMIAR_OKNA = (704, 396)  # Widoczny fragment świata w proporcjach 16:9.
 SKALA_SPRITE = 2  # Piksele świata na piksel grafiki.
@@ -44,6 +46,7 @@ class SterowanieOkna:
         if self._obszar.size != self._ekran.get_size():
             self._ekran.fill("black")
         self._ekran.blit(kadr, self._obszar)
+        text.rysuj(self._ekran, self._obszar, self.widok.get_width())
         pygame.display.flip()
 
     def _ustaw_tryb(self) -> None:
