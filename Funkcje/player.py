@@ -4,9 +4,10 @@ from pathlib import Path
 
 import pygame
 
+from Funkcje.controls import SKALA_SPRITE
 
-SPRITES = Path(__file__).resolve().parents[1] / "Sprites" / "Player"
-SPRITE_SCALE = 2
+
+SPRITES = Path(__file__).resolve().parents[1] / "Assets" / "Sprites" / "Player"
 Frame = tuple[pygame.Surface, float]
 
 
@@ -20,7 +21,7 @@ def _load_animations() -> dict[str, tuple[Frame, ...]]:
     }
     return {
         state: tuple(
-            (pygame.transform.scale_by(frame, SPRITE_SCALE), duration / 1000)
+            (pygame.transform.scale_by(frame, SKALA_SPRITE), duration / 1000)
             for frame, duration in frames
         )
         for state, frames in animations.items()
@@ -41,7 +42,7 @@ class Player:
         animations: Mapping[str, Sequence[Frame]] | None = None,
         size: tuple[int, int] = (40, 62),
     ) -> None:
-        """Place the feet at spawn. Frames face right and use durations in seconds."""
+        """Punkt spawn wyznacza pozycję stóp. Klatki mają postać (obraz w prawo, sekundy)."""
         self.rect = pygame.Rect((0, 0), size)
         self.rect.midbottom = spawn
         self._position = pygame.Vector2(self.rect.topleft)
@@ -77,13 +78,11 @@ class Player:
         *,
         jump_pressed: bool = False,
     ) -> None:
-        """Advance by dt seconds. Pass jump_pressed for a jump key's KEYDOWN event."""
+        """Podaj dt w sekundach i jump_pressed=True przy KEYDOWN klawisza skoku."""
         self._jump_buffer = max(0.0, self._jump_buffer - dt)
         self._coyote_time = max(0.0, self._coyote_time - dt)
         direction = self._read_controls(keys, jump_pressed)
-        if (self._jump_held or self._jump_buffer > 0) and (
-            self._coyote_time or (self._vertical_speed >= 0 and self._has_support(solids))
-        ):
+        if self._wants_jump() and self._can_jump(solids):
             self._start_jump()
 
         previous_x = self._position.x
@@ -92,7 +91,7 @@ class Player:
         self._move_vertical(self._vertical_speed * dt, solids)
         if self.on_ground:
             self._coyote_time = self.COYOTE_TIME
-            if self._jump_held or self._jump_buffer > 0:
+            if self._wants_jump():
                 self._start_jump()
 
         self.rect.topleft = round(self._position.x), round(self._position.y)
@@ -101,6 +100,14 @@ class Player:
     def draw(self, surface: pygame.Surface) -> None:
         frame = self._current_frame()
         surface.blit(frame, frame.get_rect(midbottom=self.rect.midbottom))
+
+    def bounce(self, top: int) -> None:
+        """Odbij gracza od głowy przeciwnika."""
+        self.rect.bottom = top
+        self._position.y = self.rect.y
+        self._start_jump()
+        self._vertical_speed *= 0.65
+        self._update_animation(0, moving=False)
 
     def _read_controls(self, keys: Sequence[bool], jump_pressed: bool) -> int:
         left = keys[pygame.K_LEFT] or keys[pygame.K_a]
@@ -114,6 +121,15 @@ class Player:
             self._jump_buffer = self.JUMP_BUFFER_TIME
         self._jump_held = jump_held
         return direction
+
+    def _wants_jump(self) -> bool:
+        return self._jump_held or self._jump_buffer > 0
+
+    def _can_jump(self, solids: Sequence[pygame.Rect]) -> bool:
+        # Przez chwilę po zejściu z krawędzi nadal można skoczyć.
+        if self._coyote_time > 0:
+            return True
+        return self._vertical_speed >= 0 and self._has_support(solids)
 
     def _start_jump(self) -> None:
         self._vertical_speed = -self.JUMP_SPEED

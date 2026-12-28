@@ -1,6 +1,25 @@
 import pygame
 
 
+ROZMIAR_OKNA = (704, 396)  # Widoczny fragment świata w proporcjach 16:9.
+SKALA_SPRITE = 2  # Piksele świata na piksel grafiki.
+SKALA_OKNA = 3  # Piksele ekranu na piksel grafiki w trybie okienkowym.
+
+
+def _rozmiar_kadru(widok, ekran, limit=None):
+    """Zachowaj całkowitą liczbę pikseli ekranu na każdy piksel grafiki."""
+    szerokosc, wysokosc = widok
+    skala = min(
+        ekran[0] * SKALA_SPRITE // szerokosc,
+        ekran[1] * SKALA_SPRITE // wysokosc,
+    )
+    if limit is not None:
+        skala = min(skala, limit)
+    if skala < 1:
+        return pygame.Rect((0, 0), widok).fit(pygame.Rect((0, 0), ekran)).size
+    return szerokosc * skala // SKALA_SPRITE, wysokosc * skala // SKALA_SPRITE
+
+
 class SterowanieOkna:
     def __init__(self, rozmiar: tuple[int, int]) -> None:
         self.widok = pygame.Surface(rozmiar)
@@ -8,16 +27,13 @@ class SterowanieOkna:
         self._ustaw_tryb()
 
     def obsluz_zdarzenie(self, zdarzenie: pygame.event.Event) -> bool:
-        """Zwróć False, gdy użytkownik zamyka okno lub naciska Esc."""
+        """Zwróć False, gdy użytkownik zamyka okno."""
         if zdarzenie.type == pygame.QUIT:
             return False
-        if zdarzenie.type == pygame.KEYDOWN:
-            if zdarzenie.key == pygame.K_ESCAPE:
-                return False
-            if zdarzenie.key in (pygame.K_F4, pygame.K_F11):
-                self._pelny_ekran = not self._pelny_ekran
-                self._ustaw_tryb()
-        if zdarzenie.type == pygame.WINDOWDISPLAYCHANGED:
+        if zdarzenie.type == pygame.KEYDOWN and zdarzenie.key in (pygame.K_F4, pygame.K_F11):
+            self._pelny_ekran = not self._pelny_ekran
+            self._ustaw_tryb()
+        elif zdarzenie.type == pygame.WINDOWDISPLAYCHANGED:
             self.odswiezanie = pygame.display.get_current_refresh_rate() or 60
         return True
 
@@ -31,23 +47,18 @@ class SterowanieOkna:
         pygame.display.flip()
 
     def _ustaw_tryb(self) -> None:
+        widok = self.widok.get_size()
         if self._pelny_ekran:
             self._ekran = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+            rozmiar = _rozmiar_kadru(widok, self._ekran.get_size())
         else:
-            self._ekran = pygame.display.set_mode(self.widok.get_size())
+            pulpit = pygame.display.get_desktop_sizes()[0]
+            rozmiar = _rozmiar_kadru(widok, pulpit, SKALA_OKNA)
+            self._ekran = pygame.display.set_mode(rozmiar)
         self.odswiezanie = pygame.display.get_current_refresh_rate() or 60
 
-        ekran = self._ekran.get_rect()
-        obszar = self.widok.get_rect()
-        skala = min(ekran.width // obszar.width, ekran.height // obszar.height)
-        if skala >= 1:
-            obszar.size = obszar.width * skala, obszar.height * skala
-        else:
-            obszar = obszar.fit(ekran)
-        obszar.center = ekran.center
-        self._obszar = obszar
+        self._obszar = pygame.Rect((0, 0), rozmiar)
+        self._obszar.center = self._ekran.get_rect().center
         self._przeskalowany_kadr = (
-            pygame.Surface(obszar.size, 0, self.widok)
-            if obszar.size != self.widok.get_size()
-            else None
+            pygame.Surface(rozmiar, 0, self.widok) if rozmiar != widok else None
         )
