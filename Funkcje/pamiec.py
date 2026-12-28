@@ -1,10 +1,17 @@
 import json
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-PLIK_DANYCH = Path(__file__).resolve().parents[1] / "data.json"
-dane = json.loads(PLIK_DANYCH.read_text(encoding="utf-8"))
+DOMYSLNE_DANE = Path(__file__).resolve().parents[1] / "data.json"
+PLIK_DANYCH = DOMYSLNE_DANE
+if getattr(sys, "frozen", False):
+    # PyInstaller rozpakowuje zasoby tymczasowo, więc postęp zapisujemy obok EXE.
+    PLIK_DANYCH = Path(sys.executable).with_name("data.json")
+
+plik_startowy = PLIK_DANYCH if PLIK_DANYCH.exists() else DOMYSLNE_DANE
+dane = json.loads(plik_startowy.read_text(encoding="utf-8"))
 
 
 def zapisz() -> None:

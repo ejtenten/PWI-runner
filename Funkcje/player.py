@@ -1,4 +1,4 @@
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from functools import cache
 from pathlib import Path
 
@@ -36,14 +36,9 @@ class Player:
     JUMP_BUFFER_TIME = 0.12
     COYOTE_TIME = 0.08
 
-    def __init__(
-        self,
-        spawn: tuple[int, int],
-        animations: Mapping[str, Sequence[Frame]] | None = None,
-        size: tuple[int, int] = (40, 62),
-    ) -> None:
-        """Punkt spawn wyznacza pozycję stóp. Klatki mają postać (obraz w prawo, sekundy)."""
-        self.rect = pygame.Rect((0, 0), size)
+    def __init__(self, spawn: tuple[int, int]) -> None:
+        """Punkt spawn wyznacza pozycję stóp."""
+        self.rect = pygame.Rect(0, 0, 40, 62)
         self.rect.midbottom = spawn
         self._position = pygame.Vector2(self.rect.topleft)
         self._vertical_speed = 0.0
@@ -53,9 +48,7 @@ class Player:
         self.on_ground = False
         self._facing_right = True
 
-        self._frames = _load_animations() | {
-            state: tuple(frames) for state, frames in (animations or {}).items() if frames
-        }
+        self._frames = _load_animations()
         self._left_frames = {
             state: tuple(
                 (pygame.transform.flip(frame, True, False), duration)

@@ -15,14 +15,7 @@ class Poziom:
         self._skok_wcisniety = False
 
     def obsluz_zdarzenie(self, zdarzenie: pygame.event.Event) -> None:
-        if zdarzenie.type != pygame.KEYDOWN:
-            return
-        if zdarzenie.key == pygame.K_ESCAPE:
-            from Poziomy.Menu import Pauza
-
-            self._skok_wcisniety = False
-            self.nastepna_scena = Pauza(self)
-        elif zdarzenie.key in Player.JUMP_KEYS:
+        if zdarzenie.type == pygame.KEYDOWN and zdarzenie.key in Player.JUMP_KEYS:
             self._skok_wcisniety = True
 
     def update(self, dt: float) -> None:
@@ -44,10 +37,13 @@ class Poziom:
                 continue
             od_gory = poprzedni_dol <= wrog.rect.top < gracz.bottom
             if od_gory and gracz.colliderect(wrog.rect):
-                wrog.stomp()
-                self.gracz.bounce(wrog.rect.top)
+                self.pokonaj_wroga(wrog)
 
         self.wrogowie = [wrog for wrog in self.wrogowie if not wrog.finished]
+
+    def pokonaj_wroga(self, wrog) -> None:
+        wrog.stomp()
+        self.gracz.bounce(wrog.rect.top)
 
     def draw(self, ekran: pygame.Surface) -> None:
         ekran.fill("#192235")

@@ -42,10 +42,6 @@ def build() -> None:
     else:
         command.extend(["--exclude-module", "Development"])
 
-    icon = ROOT / "Assets" / "icon.ico"
-    if icon.is_file():
-        command.extend(["--icon", str(icon)])
-
     print(f"Buduję {NAME} (DEBUG={debug})...", flush=True)
     result = subprocess.run([*command, "main.py"], cwd=ROOT)
     if result.returncode:
