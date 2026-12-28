@@ -31,7 +31,7 @@ class Przycisk:
         else:
            kolor_tla = "#1949B3"
            kolor_ramki = "#616161" 
-            
+
         pygame.draw.rect(ekran, kolor_tla, self.rect, border_radius=8)
         pygame.draw.rect(ekran, kolor_ramki, self.rect, width=2, border_radius=8);
 
@@ -67,7 +67,8 @@ class Menu():
     def obsluz_zdarzenie(self, zdarzenie: pygame.event.Event) -> None:
         if zdarzenie.type == pygame.MOUSEBUTTONDOWN and zdarzenie.button == 1:
             if self.przycisk_graj.czy_klikniety(zdarzenie.pos):
-                print("Kliknięto Graj!")
+                from Development.testRoom import TestRoom 
+                self.nastepna_scena = TestRoom()
             elif self.przycisk_sklep.czy_klikniety(zdarzenie.pos):
                 print("Kliknięto Sklep!")
             elif self.przycisk_ustawienia.czy_klikniety(zdarzenie.pos):
