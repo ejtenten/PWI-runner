@@ -45,7 +45,7 @@ class Przycisk:
 
 class Menu():
     def __init__(self) -> None:
-        szerokosc, wysokosc = ROZMIAR_OKNA
+        #szerokosc, wysokosc = ROZMIAR_OKNA
         self.nastepna_scena = None
         
         self.font_tytul = pygame.font.Font(None, 48)
@@ -53,10 +53,11 @@ class Menu():
         self.tytul = self.font_tytul.render("Menu", True, "#f2f4f8")
 
         x_srodek = (ROZMIAR_OKNA[0] - 240) // 2
-        self.przycisk_graj = Przycisk(x_srodek, 150, 240, 46, "Graj")
-        self.przycisk_sklep = Przycisk(x_srodek, 210, 240, 46, "Sklep")
-        self.przycisk_ustawienia = Przycisk(x_srodek, 270, 240, 46, "Ustawienia")
-        self.przycisk_wyjdz = Przycisk(x_srodek, 330, 240, 46, "Wyjdz")
+        y_srodek = (ROZMIAR_OKNA[1]) // 2 - 50
+        self.przycisk_graj = Przycisk(x_srodek, y_srodek, 240, 46, "Graj")
+        self.przycisk_sklep = Przycisk(x_srodek, y_srodek + 60, 240, 46, "Sklep")
+        self.przycisk_ustawienia = Przycisk(x_srodek, y_srodek + 120, 240, 46, "Ustawienia")
+        self.przycisk_wyjdz = Przycisk(x_srodek, y_srodek + 180, 240, 46, "Wyjdz")
         self.przyciski = [
             self.przycisk_graj,
             self.przycisk_sklep,
@@ -67,10 +68,13 @@ class Menu():
     def obsluz_zdarzenie(self, zdarzenie: pygame.event.Event) -> None:
         if zdarzenie.type == pygame.MOUSEBUTTONDOWN and zdarzenie.button == 1:
             if self.przycisk_graj.czy_klikniety(zdarzenie.pos):
-                from Development.testRoom import TestRoom 
-                self.nastepna_scena = TestRoom()
+                #from Development.testRoom import TestRoom 
+                #self.nastepna_scena = TestRoom()
+                from Poziomy.WyborPoziomu import WyborPoziomu
+                self.nastepna_scena = WyborPoziomu()
             elif self.przycisk_sklep.czy_klikniety(zdarzenie.pos):
-                print("Kliknięto Sklep!")
+                from Poziomy.sklep import sklep
+                self.nastepna_scena = sklep()
             elif self.przycisk_ustawienia.czy_klikniety(zdarzenie.pos):
                 print("Kliknięto Ustawienia!")
             elif self.przycisk_wyjdz.czy_klikniety(zdarzenie.pos):
@@ -140,7 +144,7 @@ def main() -> None:
             menu.draw(okno.widok)
             okno.wyswietl()
     finally:
-        pygame.quit
+        pygame.quit()
 
 if __name__ == "__main__":
     main()

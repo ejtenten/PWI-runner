@@ -2,8 +2,9 @@ import pygame
 
 from Funkcje import text
 
-
-ROZMIAR_OKNA = (704, 396)  # Widoczny fragment świata w proporcjach 16:9.
+#Kamil, dodalem skale zeby okno bylo wieksze
+SKALA = 1
+ROZMIAR_OKNA = (704 * SKALA, 396 * SKALA)  # Widoczny fragment świata w proporcjach 16:9.
 SKALA_SPRITE = 2  # Piksele świata na piksel grafiki.
 SKALA_OKNA = 3  # Piksele ekranu na piksel grafiki w trybie okienkowym.
 
